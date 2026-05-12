@@ -1,38 +1,30 @@
-import java.util.Scanner;
+import java.util.Scanner; // Importamos Scanner para leer datos del teclado
 
 public class Pregunta3 {
     public static void main(String[] args) {
-
-        Scanner sc = new Scanner(System.in);
-
-        System.out.print("Ingrese su edad: ");
-        int edad = sc.nextInt();
-
-        double precioBase = 7.0;  // Precio base de la entrada en soles
-        double precioFinal;       // Variable donde guardaremos el precio con descuento
-
-        // Evaluamos la edad para aplicar el descuento correspondiente
+        
+        Scanner sc = new Scanner(System.in); // Creamos el objeto Scanner
+        
+        System.out.print("Ingrese su edad: "); // Pedimos la edad al usuario
+        int edad = sc.nextInt(); // Leemos la edad ingresada
+        
+        double precio = 7.0; // Precio base de la entrada en soles
+        
+        // Verificamos si el usuario tiene menos de 5 años
         if (edad < 5) {
-            // Menores de 5 años tienen 60% de descuento
-            double descuento = precioBase * 0.60;
-            precioFinal = precioBase - descuento;
-            System.out.println("Descuento aplicado: 60%");
-
+            precio = precio - (precio * 0.60); // Aplicamos 60% de descuento
+            System.out.println("Descuento del 60%"); // Mostramos el descuento aplicado
+        
+        // Verificamos si el usuario tiene más de 60 años
         } else if (edad > 60) {
-            // Mayores de 60 años tienen 55% de descuento
-            double descuento = precioBase * 0.55;
-            precioFinal = precioBase - descuento;
-            System.out.println("Descuento aplicado: 55%");
-
+            precio = precio - (precio * 0.55); // Aplicamos 55% de descuento
+            System.out.println("Descuento del 55%"); // Mostramos el descuento aplicado
+        
+        // Si no aplica ningún descuento
         } else {
-            // Cualquier otra edad paga precio completo
-            precioFinal = precioBase;
-            System.out.println("Sin descuento.");
+            System.out.println("Sin descuento"); // Mostramos que no hay descuento
         }
-
-        // Mostramos el precio final con 2 decimales
-        System.out.printf("Precio de entrada: %.2f soles%n", precioFinal);
-
-        sc.close();
+        
+        System.out.print("Precio final: " + precio + " soles"); // Mostramos el precio final
     }
 }
